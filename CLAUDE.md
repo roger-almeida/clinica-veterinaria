@@ -47,3 +47,13 @@ Demo exam codes for `resultados.html`: `VET-2024-0042`, `VET-2024-0091`, `VET-20
 ## Adding a New Exam Result
 
 Add a `<div class="result-card" id="result-VET-YYYY-XXXX">` block inside `resultados.html` following the structure of the existing three cards, then add the code as a `.sample-code` chip in the hero section.
+
+## Auto-sync com GitHub
+
+Toda alteracao feita por Claude Code neste repositorio e automaticamente commitada e enviada ao GitHub via hook `PostToolUse`. Ao fazer qualquer mudanca, adicione uma entrada no Changelog abaixo descrevendo o que foi alterado.
+
+## Changelog
+
+| Data | Arquivo(s) | Descricao |
+|------|-----------|-----------|
+| 2026-04-07 | CLAUDE.md | Configuracao de auto-sync com GitHub e adicao de changelog |
