@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultados de Exames — VetImagem</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .results-section { padding: 60px 8%; }
+
+    .how-it-works {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      max-width: 900px; margin: 0 auto 60px; text-align: center;
+    }
+    .step-card { padding: 28px 20px; }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--primary); color: var(--white);
+      font-size: 1.3rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .step-card h4 { font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .step-card p  { font-size: .87rem; color: var(--muted); }
+
+    .result-card { max-width: 820px; margin: 0 auto; }
+
+    .sample-codes {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px;
+    }
+    .sample-code {
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+      color: var(--white); padding: 6px 14px; border-radius: 50px;
+      font-size: .78rem; cursor: pointer; transition: background var(--transition);
+      font-family: monospace; letter-spacing: .04em;
+    }
+    .sample-code:hover { background: rgba(255,255,255,.3); }
+
+    .result-actions {
+      display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;
+    }
+    .result-actions button {
+      padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: .88rem;
+      cursor: pointer; border: none; display: flex; align-items: center; gap: 8px;
+      transition: all var(--transition);
+    }
+    .btn-download { background: var(--primary); color: var(--white); }
+    .btn-download:hover { background: var(--primary-d); }
+    .btn-print { background: var(--light); color: var(--dark); border: 1.5px solid #e2e8f0; }
+    .btn-print:hover { background: #e2e8f0; }
+    .btn-share { background: #25D366; color: var(--white); }
+    .btn-share:hover { background: #1da851; }
+
+    .image-viewer {
+      background: #1a1a2e; border-radius: var(--radius); padding: 20px; margin-bottom: 24px;
+    }
+    .image-viewer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .image-viewer-header span { color: rgba(255,255,255,.7); font-size: .82rem; }
+    .dicom-badge {
+      background: rgba(13,148,136,.3); color: #5eead4;
+      padding: 3px 10px; border-radius: 50px; font-size: .72rem; font-weight: 700;
+    }
+    .image-viewer img { width: 100%; border-radius: 8px; max-height: 380px; object-fit: cover; }
+
+    .findings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+    .finding-item {
+      background: var(--light); border-radius: 8px; padding: 16px;
+      border-left: 3px solid var(--primary);
+    }
+    .finding-item small { color: var(--muted); font-size: .75rem; display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+    .finding-item strong { color: var(--dark); font-size: .92rem; }
+
+    .error-card {
+      background: #fff1f2; border: 1.5px solid #fca5a5;
+      border-radius: var(--radius); padding: 32px; text-align: center;
+      max-width: 500px; margin: 32px auto; display: none;
+    }
+    .error-card.show { display: block; }
+    .error-card .error-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .error-card h3 { color: #dc2626; font-weight: 700; margin-bottom: 8px; }
+    .error-card p  { color: #7f1d1d; font-size: .9rem; }
+
+    .privacy-note {
+      background: var(--primary-l); border-radius: var(--radius); padding: 20px 24px;
+      max-width: 820px; margin: 0 auto 32px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .privacy-note .lock { font-size: 1.6rem; }
+    .privacy-note p { font-size: .88rem; color: var(--text); line-height: 1.6; }
+    .privacy-note strong { color: var(--primary); }
+
+    @media (max-width: 640px) {
+      .how-it-works { grid-template-columns: 1fr; }
+      .findings-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=80&auto=format&fit=crop" alt="Logo" />
+    <div>
+      <span>VetImagem</span>
+      <small>Diagnóstico por Imagem Veterinário</small>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="servicos.html">Serviços</a></li>
+    <li><a href="colaboradores.html">Equipe</a></li>
+    <li><a href="resultados.html" class="active">Resultados</a></li>
+    <li><a href="servicos.html#agendamento" class="btn-nav">Agendar Exame</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- RESULTS HERO -->
+<div class="results-hero">
+  <h1>🔎 Portal de Resultados</h1>
+  <p>Acesse os laudos e imagens dos exames do seu pet de forma segura e rápida</p>
+  <div class="search-box">
+    <input type="text" id="codeInput" placeholder="Digite o código do exame (ex: VET-2024-0042)" maxlength="20" />
+    <button onclick="searchResult()">Buscar</button>
+  </div>
+  <div class="sample-codes">
+    <span style="color:rgba(255,255,255,.55); font-size:.78rem; margin-right:4px;">Exemplos:</span>
+    <span class="sample-code" onclick="fillCode('VET-2024-0042')">VET-2024-0042</span>
+    <span class="sample-code" onclick="fillCode('VET-2024-0091')">VET-2024-0091</span>
+    <span class="sample-code" onclick="fillCode('VET-2024-0150')">VET-2024-0150</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="results-section">
+  <div class="center">
+    <div class="section-label">Como funciona</div>
+    <h2 class="section-title">Acesse seu resultado em 3 passos</h2>
+  </div>
+  <div class="how-it-works">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h4>Localize o código</h4>
+      <p>O código do exame está no comprovante de atendimento ou foi enviado por SMS/WhatsApp após a realização.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h4>Digite e busque</h4>
+      <p>Insira o código no campo acima e clique em "Buscar". Seus dados são protegidos e o acesso é restrito.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h4>Visualize e baixe</h4>
+      <p>Acesse o laudo completo, visualize as imagens e faça o download em PDF ou compartilhe com seu veterinário.</p>
+    </div>
+  </div>
+
+  <!-- PRIVACY NOTE -->
+  <div class="privacy-note">
+    <div class="lock">🔒</div>
+    <p><strong>Seus dados estão protegidos.</strong> O acesso ao resultado só é possível com o código único fornecido na consulta. Nenhuma informação é compartilhada sem autorização. Armazenamos as imagens por até 5 anos em servidores criptografados.</p>
+  </div>
+
+  <!-- ERROR CARD -->
+  <div class="error-card" id="errorCard">
+    <div class="error-icon">❌</div>
+    <h3>Código não encontrado</h3>
+    <p>Verifique o código digitado e tente novamente. Se o problema persistir, entre em contato conosco pelo <strong>(11) 3456-7890</strong>.</p>
+  </div>
+
+  <!-- RESULT CARD: Exame 1 - Ultrassom -->
+  <div class="result-card" id="result-VET-2024-0042">
+    <div class="result-header">
+      <div>
+        <h3>🔊 Ultrassonografia Abdominal</h3>
+        <p style="font-size:.82rem; opacity:.8; margin-top:4px">Código: VET-2024-0042 · Realizado em 28/10/2024</p>
+      </div>
+      <div class="status-badge">✅ Laudo Disponível</div>
+    </div>
+    <div class="result-body">
+      <div class="result-meta">
+        <div class="meta-item"><small>Paciente</small><strong>Thor</strong></div>
+        <div class="meta-item"><small>Espécie / Raça</small><strong>Cão · Labrador</strong></div>
+        <div class="meta-item"><small>Tutor</small><strong>Ricardo Mendes</strong></div>
+        <div class="meta-item"><small>Peso</small><strong>32 kg</strong></div>
+        <div class="meta-item"><small>Médico responsável</small><strong>Dr. Rafael Torres</strong></div>
+        <div class="meta-item"><small>Data do laudo</small><strong>28/10/2024 — 16:30h</strong></div>
+      </div>
+
+      <div class="image-viewer">
+        <div class="image-viewer-header">
+          <span>Imagem DICOM — Ultrassom Abdominal · Corte longitudinal</span>
+          <span class="dicom-badge">DICOM</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&auto=format&fit=crop" alt="Imagem ultrassom" />
+      </div>
+
+      <div class="findings-grid">
+        <div class="finding-item"><small>Fígado</small><strong>Tamanho e ecogenicidade normais. Sem lesões focais.</strong></div>
+        <div class="finding-item"><small>Rins</small><strong>Dimensões e corticomedular preservados bilateralmente.</strong></div>
+        <div class="finding-item"><small>Baço</small><strong>Homogêneo, sem alterações. Tamanho dentro do esperado.</strong></div>
+        <div class="finding-item"><small>Bexiga</small><strong>Paredes regulares. Conteúdo anecogênico. Sem sedimento.</strong></div>
+      </div>
+
+      <div class="result-findings">
+        <h4>✅ Conclusão do Laudo</h4>
+        <p>Ultrassonografia abdominal sem alterações significativas nos órgãos avaliados. Fígado, baço, rins, bexiga e alças intestinais com aspecto ultrassonográfico dentro dos padrões de normalidade para a espécie e porte do animal. Ausência de líquido livre na cavidade abdominal. Exame compatível com ausência de doença abdominal ultrassonograficamente detectável.</p>
+      </div>
+
+      <div class="result-vet">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=80&auto=format&fit=crop" alt="Dr. Rafael" />
+        <div>
+          <strong>Dr. Rafael Torres</strong>
+          <p>Médico Veterinário Ultrassonografista · CRMV-SP 23.456<br>Assinado digitalmente em 28/10/2024 às 16:30h</p>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-download" onclick="showToast('PDF baixado com sucesso!')">📥 Baixar PDF</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+        <button class="btn-share" onclick="showToast('Link copiado para compartilhar!')">📤 Compartilhar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT CARD: Exame 2 - Radiografia -->
+  <div class="result-card" id="result-VET-2024-0091">
+    <div class="result-header">
+      <div>
+        <h3>📡 Radiografia Digital — Tórax</h3>
+        <p style="font-size:.82rem; opacity:.8; margin-top:4px">Código: VET-2024-0091 · Realizado em 12/11/2024</p>
+      </div>
+      <div class="status-badge">✅ Laudo Disponível</div>
+    </div>
+    <div class="result-body">
+      <div class="result-meta">
+        <div class="meta-item"><small>Paciente</small><strong>Luna</strong></div>
+        <div class="meta-item"><small>Espécie / Raça</small><strong>Gato · Siamês</strong></div>
+        <div class="meta-item"><small>Tutora</small><strong>Ana Beatriz Santos</strong></div>
+        <div class="meta-item"><small>Peso</small><strong>4,2 kg</strong></div>
+        <div class="meta-item"><small>Médico responsável</small><strong>Dra. Carolina Matos</strong></div>
+        <div class="meta-item"><small>Data do laudo</small><strong>12/11/2024 — 11:15h</strong></div>
+      </div>
+
+      <div class="image-viewer">
+        <div class="image-viewer-header">
+          <span>Imagem Digital — Radiografia Torácica · Projeção LL e VD</span>
+          <span class="dicom-badge">DICOM</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=800&auto=format&fit=crop" alt="Radiografia tórax" />
+      </div>
+
+      <div class="findings-grid">
+        <div class="finding-item"><small>Campos pulmonares</small><strong>Transparência pulmonar preservada. Sem infiltrado ou consolidação.</strong></div>
+        <div class="finding-item"><small>Silhueta cardíaca</small><strong>VHS = 7,8v. Dentro dos limites para a espécie felina.</strong></div>
+        <div class="finding-item"><small>Mediastino</small><strong>Posição central, sem alargamento. Linfonodos não evidentes.</strong></div>
+        <div class="finding-item"><small>Pleura / Diafragma</small><strong>Sem derrame pleural. Diafragma de contornos regulares.</strong></div>
+      </div>
+
+      <div class="result-findings">
+        <h4>✅ Conclusão do Laudo</h4>
+        <p>Estudo radiográfico torácico em duas projeções. Campos pulmonares com padrão vascular preservado e sem alterações compatíveis com pneumonia, edema ou neoplasia. Silhueta cardíaca com dimensões dentro dos parâmetros normais para felinos (VHS 7,8 vértebras). Não há evidência de derrame pleural, pneumotórax ou alterações mediastinais. Exame radiográfico torácico sem alterações relevantes.</p>
+      </div>
+
+      <div class="result-vet">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=80&auto=format&fit=crop" alt="Dra. Carolina" />
+        <div>
+          <strong>Dra. Carolina Matos</strong>
+          <p>Diretora Clínica & Radiologista Veterinária · CRMV-SP 12.345<br>Assinado digitalmente em 12/11/2024 às 11:15h</p>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-download" onclick="showToast('PDF baixado com sucesso!')">📥 Baixar PDF</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+        <button class="btn-share" onclick="showToast('Link copiado para compartilhar!')">📤 Compartilhar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT CARD: Exame 3 - Ecocardiograma -->
+  <div class="result-card" id="result-VET-2024-0150">
+    <div class="result-header" style="background: linear-gradient(135deg, #be185d, #db2777)">
+      <div>
+        <h3>❤️ Ecocardiografia com Doppler</h3>
+        <p style="font-size:.82rem; opacity:.8; margin-top:4px">Código: VET-2024-0150 · Realizado em 05/12/2024</p>
+      </div>
+      <div class="status-badge" style="background:rgba(255,255,255,.25)">⚠️ Atenção Necessária</div>
+    </div>
+    <div class="result-body">
+      <div class="result-meta">
+        <div class="meta-item"><small>Paciente</small><strong>Bolinha</strong></div>
+        <div class="meta-item"><small>Espécie / Raça</small><strong>Cão · Poodle</strong></div>
+        <div class="meta-item"><small>Tutor</small><strong>Carlos Eduardo Lima</strong></div>
+        <div class="meta-item"><small>Peso</small><strong>8,5 kg</strong></div>
+        <div class="meta-item"><small>Médico responsável</small><strong>Dra. Juliana Ferreira</strong></div>
+        <div class="meta-item"><small>Data do laudo</small><strong>05/12/2024 — 14:00h</strong></div>
+      </div>
+
+      <div class="image-viewer">
+        <div class="image-viewer-header">
+          <span>Imagem DICOM — Ecocardiograma · Modo B + Doppler Colorido</span>
+          <span class="dicom-badge">DICOM</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1582719471137-c3967ffb1c42?w=800&auto=format&fit=crop" alt="Ecocardiograma" />
+      </div>
+
+      <div class="findings-grid">
+        <div class="finding-item"><small>Valva Mitral</small><strong>Regurgitação mitral leve. Jet de refluxo visível ao doppler.</strong></div>
+        <div class="finding-item"><small>Câmaras Cardíacas</small><strong>Discreta dilatação do átrio esquerdo (LA/Ao = 1,45).</strong></div>
+        <div class="finding-item"><small>Fração de Ejeção</small><strong>FE = 68%. Função sistólica preservada.</strong></div>
+        <div class="finding-item"><small>Pericárdio</small><strong>Sem derrame pericárdico. Espessura normal.</strong></div>
+      </div>
+
+      <div class="result-findings" style="background:#fffbeb; border-color:#f59e0b">
+        <h4 style="color:#92400e">⚠️ Conclusão do Laudo</h4>
+        <p style="color:#78350f">Ecocardiografia evidencia Doença Valvar Degenerativa Mitral (DMVM) em estágio B1 segundo classificação ACVIM. Regurgitação mitral leve com mínima dilatação atrial esquerda. Função sistólica ventricular preservada. Recomenda-se acompanhamento semestral e avaliação clínica com veterinário de referência para decisão terapêutica. Não há indicação de medicação no momento.</p>
+      </div>
+
+      <div class="result-vet">
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=80&auto=format&fit=crop" alt="Dra. Juliana" />
+        <div>
+          <strong>Dra. Juliana Ferreira</strong>
+          <p>Cardiologista Veterinária · CRMV-SP 34.567<br>Assinado digitalmente em 05/12/2024 às 14:00h</p>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-download" onclick="showToast('PDF baixado com sucesso!')">📥 Baixar PDF</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+        <button class="btn-share" onclick="showToast('Link copiado para compartilhar!')">📤 Compartilhar</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">🐾 VetImagem</div>
+      <p>Referência em diagnóstico por imagem veterinário. Cuidado, tecnologia e amor pelos animais desde 2014.</p>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="colaboradores.html">Equipe</a></li>
+        <li><a href="resultados.html">Resultados</a></li>
+        <li><a href="servicos.html#agendamento">Agendamento</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="servicos.html">Ultrassonografia</a></li>
+        <li><a href="servicos.html">Radiografia Digital</a></li>
+        <li><a href="servicos.html">Ecocardiografia</a></li>
+        <li><a href="servicos.html">Tomografia</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contato</h4>
+      <ul>
+        <li>📍 Rua das Acácias, 142 — Centro</li>
+        <li>📞 (11) 3456-7890</li>
+        <li>✉️ contato@vetimagem.com.br</li>
+        <li>🕐 Seg–Sex: 8h–18h | Sáb: 8h–13h</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 VetImagem. Todos os direitos reservados.</span>
+    <span>Desenvolvido com ❤️ para os pets</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+
+  function fillCode(code) {
+    document.getElementById('codeInput').value = code;
+    document.getElementById('codeInput').focus();
+  }
+
+  function searchResult() {
+    const raw = document.getElementById('codeInput').value.trim().toUpperCase();
+
+    // Hide all
+    document.querySelectorAll('.result-card').forEach(c => c.classList.remove('show'));
+    document.getElementById('errorCard').classList.remove('show');
+
+    if (!raw) { showToast('Digite um código de exame.'); return; }
+
+    const el = document.getElementById('result-' + raw);
+    if (el) {
+      el.classList.add('show');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Resultado encontrado!');
+    } else {
+      document.getElementById('errorCard').classList.add('show');
+      document.getElementById('errorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // Allow pressing Enter to search
+  document.getElementById('codeInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') searchResult();
+  });
+</script>
+</body>
+</html>

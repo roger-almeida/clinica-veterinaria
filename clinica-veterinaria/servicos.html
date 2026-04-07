@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serviços & Agendamento — VetImagem</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, #0d4a45 0%, #0d9488 100%);
+      color: var(--white); text-align: center;
+      padding: 80px 8% 60px;
+    }
+    .page-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 12px; }
+    .page-hero p  { color: rgba(255,255,255,.78); max-width: 560px; margin: 0 auto; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 20px; font-size: .82rem; color: rgba(255,255,255,.6); }
+    .breadcrumb a { color: rgba(255,255,255,.85); }
+
+    /* SERVICES DETAIL */
+    .service-detail {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+      padding: 48px 0; border-bottom: 1px solid #e2e8f0;
+    }
+    .service-detail:last-child { border-bottom: none; }
+    .service-detail.reverse { direction: rtl; }
+    .service-detail.reverse > * { direction: ltr; }
+    .service-detail img { border-radius: var(--radius); width: 100%; height: 300px; object-fit: cover; box-shadow: var(--shadow); }
+    .service-detail-content .icon-big { font-size: 2.4rem; margin-bottom: 10px; }
+    .service-detail-content h3 { font-size: 1.4rem; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
+    .service-detail-content p  { color: var(--muted); font-size: .92rem; line-height: 1.75; margin-bottom: 14px; }
+    .service-detail-content .price-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary-l); color: var(--primary);
+      font-weight: 700; padding: 8px 18px; border-radius: 50px; font-size: .9rem; margin-top: 4px;
+    }
+    .include-list { margin-top: 14px; }
+    .include-list li { display: flex; align-items: center; gap: 8px; font-size: .87rem; color: var(--text); margin-bottom: 7px; }
+    .include-list li::before { content: '✓'; color: var(--primary); font-weight: 700; }
+
+    /* PRICING TABLE */
+    .pricing-table { width: 100%; border-collapse: collapse; margin-top: 28px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .pricing-table thead { background: var(--primary); color: var(--white); }
+    .pricing-table th, .pricing-table td { padding: 14px 18px; text-align: left; font-size: .9rem; }
+    .pricing-table tbody tr:nth-child(even) { background: var(--primary-l); }
+    .pricing-table tbody tr:nth-child(odd)  { background: var(--white); }
+    .pricing-table td:last-child { font-weight: 700; color: var(--primary); }
+
+    /* TABS */
+    .tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 22px; border-radius: 8px; border: 1.5px solid #e2e8f0;
+      background: var(--white); cursor: pointer; font-size: .9rem; font-weight: 600;
+      color: var(--muted); transition: all var(--transition);
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    @media (max-width: 768px) {
+      .service-detail, .service-detail.reverse { grid-template-columns: 1fr; direction: ltr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=80&auto=format&fit=crop" alt="Logo" />
+    <div>
+      <span>VetImagem</span>
+      <small>Diagnóstico por Imagem Veterinário</small>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="servicos.html" class="active">Serviços</a></li>
+    <li><a href="colaboradores.html">Equipe</a></li>
+    <li><a href="resultados.html">Resultados</a></li>
+    <li><a href="#agendamento" class="btn-nav">Agendar Exame</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="breadcrumb">
+    <a href="index.html">Início</a> › <span>Serviços & Agendamento</span>
+  </div>
+  <h1>Serviços & Agendamento</h1>
+  <p>Conheça nossos exames e agende online em poucos passos</p>
+</div>
+
+<!-- SERVICES SECTION -->
+<section>
+  <div class="center">
+    <div class="section-label">O que fazemos</div>
+    <h2 class="section-title">Nossos Serviços de Diagnóstico</h2>
+    <p class="section-sub">Equipamentos de última geração operados por especialistas certificados</p>
+  </div>
+
+  <!-- ULTRASSONOGRAFIA -->
+  <div class="service-detail">
+    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=700&auto=format&fit=crop" alt="Ultrassonografia Veterinária" />
+    <div class="service-detail-content">
+      <div class="icon-big">🔊</div>
+      <h3>Ultrassonografia</h3>
+      <p>Exame não invasivo que utiliza ondas sonoras de alta frequência para visualizar órgãos internos em tempo real. Ideal para avaliação de fígado, rins, baço, bexiga, útero, ovários e gestação.</p>
+      <p>Nosso equipamento de última geração possui <strong>doppler colorido e modo 3D</strong>, possibilitando diagnósticos mais precisos.</p>
+      <ul class="include-list">
+        <li>Ultrassom abdominal completo</li>
+        <li>Ultrassom gestacional com contagem de filhotes</li>
+        <li>Avaliação de linfonodos e massas</li>
+        <li>Punção guiada por ultrassom</li>
+      </ul>
+      <div class="price-tag">A partir de R$ 180,00</div>
+    </div>
+  </div>
+
+  <!-- RADIOGRAFIA -->
+  <div class="service-detail reverse">
+    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&auto=format&fit=crop" alt="Radiografia Digital" />
+    <div class="service-detail-content">
+      <div class="icon-big">📡</div>
+      <h3>Radiografia Digital</h3>
+      <p>Radiografia computadorizada de alta resolução com menor dose de radiação em comparação aos sistemas convencionais. Imagens disponíveis imediatamente em formato digital (DICOM).</p>
+      <p>Indicada para avaliação do sistema musculoesquelético, tórax, abdômen e crânio. Laudo emitido em até 2 horas.</p>
+      <ul class="include-list">
+        <li>Radiografia torácica e abdominal</li>
+        <li>Ortopedia — membros, coluna e pelve</li>
+        <li>Avaliação de corpos estranhos</li>
+        <li>Imagens disponíveis online</li>
+      </ul>
+      <div class="price-tag">A partir de R$ 120,00</div>
+    </div>
+  </div>
+
+  <!-- ECOCARDIOGRAFIA -->
+  <div class="service-detail">
+    <img src="https://images.unsplash.com/photo-1582719471137-c3967ffb1c42?w=700&auto=format&fit=crop" alt="Ecocardiografia" />
+    <div class="service-detail-content">
+      <div class="icon-big">❤️</div>
+      <h3>Ecocardiografia</h3>
+      <p>Exame cardíaco completo por ultrassom que avalia a morfologia e função do coração. Realizado com doppler de fluxo colorido para detecção de sopros, insuficiências valvares e cardiomiopatias.</p>
+      <p>Indicado para triagem pré-cirúrgica, seguimento de cardiopatias e avaliação de raças predispostas.</p>
+      <ul class="include-list">
+        <li>Modo B e M bidimensional</li>
+        <li>Doppler colorido e espectral</li>
+        <li>Medidas das câmaras cardíacas</li>
+        <li>Relatório com índices padronizados</li>
+      </ul>
+      <div class="price-tag">A partir de R$ 280,00</div>
+    </div>
+  </div>
+
+  <!-- TOMOGRAFIA -->
+  <div class="service-detail reverse">
+    <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700&auto=format&fit=crop" alt="Tomografia" />
+    <div class="service-detail-content">
+      <div class="icon-big">🧠</div>
+      <h3>Tomografia Computadorizada</h3>
+      <p>Exame de alta complexidade que fornece imagens transversais detalhadas do corpo inteiro. Essencial para diagnóstico de neoplasias, alterações neurológicas e planejamento cirúrgico.</p>
+      <p>Nosso tomógrafo de 16 canais permite reconstruções 3D e análise multiplanar com máxima precisão.</p>
+      <ul class="include-list">
+        <li>Tomografia de crânio e coluna</li>
+        <li>Pesquisa de metástases</li>
+        <li>Reconstrução 3D para ortopedia</li>
+        <li>Vias aéreas e tórax</li>
+      </ul>
+      <div class="price-tag">A partir de R$ 650,00</div>
+    </div>
+  </div>
+</section>
+
+<!-- TABELA DE PREÇOS -->
+<section class="alt-bg">
+  <div class="center">
+    <div class="section-label">Tabela</div>
+    <h2 class="section-title">Preços dos Exames</h2>
+    <p class="section-sub">Valores orientativos — consulte condições para convênios e parcerias com clínicas</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('caes')">🐶 Cães</button>
+    <button class="tab-btn" onclick="switchTab('gatos')">🐱 Gatos</button>
+    <button class="tab-btn" onclick="switchTab('exoticos')">🦎 Exóticos & Aves</button>
+  </div>
+
+  <div id="tab-caes" class="tab-pane active">
+    <table class="pricing-table">
+      <thead><tr><th>Exame</th><th>Porte</th><th>Prazo do Laudo</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Ultrassom Abdominal</td><td>Pequeno (até 10kg)</td><td>2h</td><td>R$ 180,00</td></tr>
+        <tr><td>Ultrassom Abdominal</td><td>Médio (10–25kg)</td><td>2h</td><td>R$ 220,00</td></tr>
+        <tr><td>Ultrassom Abdominal</td><td>Grande (acima 25kg)</td><td>2h</td><td>R$ 260,00</td></tr>
+        <tr><td>Radiografia (2 projeções)</td><td>Qualquer porte</td><td>2h</td><td>R$ 120,00</td></tr>
+        <tr><td>Radiografia Adicional</td><td>Qualquer porte</td><td>2h</td><td>R$ 50,00</td></tr>
+        <tr><td>Ecocardiograma</td><td>Qualquer porte</td><td>4h</td><td>R$ 280,00</td></tr>
+        <tr><td>Tomografia Crânio</td><td>Qualquer porte</td><td>24h</td><td>R$ 650,00</td></tr>
+        <tr><td>Tomografia Corpo Inteiro</td><td>Qualquer porte</td><td>24h</td><td>R$ 950,00</td></tr>
+        <tr><td>Ultrassom Gestacional</td><td>Qualquer porte</td><td>1h</td><td>R$ 200,00</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="tab-gatos" class="tab-pane">
+    <table class="pricing-table">
+      <thead><tr><th>Exame</th><th>Peso</th><th>Prazo do Laudo</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Ultrassom Abdominal</td><td>Até 5kg</td><td>2h</td><td>R$ 170,00</td></tr>
+        <tr><td>Ultrassom Abdominal</td><td>Acima de 5kg</td><td>2h</td><td>R$ 200,00</td></tr>
+        <tr><td>Radiografia (2 projeções)</td><td>Qualquer peso</td><td>2h</td><td>R$ 110,00</td></tr>
+        <tr><td>Ecocardiograma</td><td>Qualquer peso</td><td>4h</td><td>R$ 260,00</td></tr>
+        <tr><td>Tomografia Crânio/Tórax</td><td>Qualquer peso</td><td>24h</td><td>R$ 600,00</td></tr>
+        <tr><td>Ultrassom Gestacional</td><td>Qualquer peso</td><td>1h</td><td>R$ 180,00</td></tr>
+        <tr><td>Holter 24h</td><td>Qualquer peso</td><td>48h</td><td>R$ 320,00</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="tab-exoticos" class="tab-pane">
+    <table class="pricing-table">
+      <thead><tr><th>Exame</th><th>Espécie</th><th>Prazo do Laudo</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Radiografia (2 projeções)</td><td>Ave/Réptil pequeno</td><td>2h</td><td>R$ 130,00</td></tr>
+        <tr><td>Radiografia</td><td>Réptil médio/grande</td><td>2h</td><td>R$ 160,00</td></tr>
+        <tr><td>Ultrassom Abdominal</td><td>Coelho/Ferret</td><td>3h</td><td>R$ 190,00</td></tr>
+        <tr><td>Ultrassom Abdominal</td><td>Réptil</td><td>3h</td><td>R$ 220,00</td></tr>
+        <tr><td>Tomografia</td><td>Qualquer espécie</td><td>24h</td><td>Sob consulta</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendamento">
+  <div class="schedule-wrapper">
+    <div>
+      <div class="section-label">Agendar</div>
+      <h2 class="section-title">Solicitar Exame</h2>
+      <div class="divider"></div>
+      <p style="color:var(--muted); margin-bottom:24px;">
+        Preencha o formulário ao lado para solicitar seu agendamento. Entraremos em contato em até 2 horas para confirmar data e horário.
+      </p>
+      <div class="info-box">
+        <h3>📋 Prepare-se para o exame</h3>
+        <div class="info-item">
+          <div class="info-icon">🍽️</div>
+          <p><strong>Jejum:</strong> Ultrassom abdominal requer 6–8h de jejum alimentar (água liberada). Confirme com nosso atendimento.</p>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📄</div>
+          <p><strong>Documentos:</strong> Traga pedido do veterinário, carteira de vacinação e histórico clínico se disponível.</p>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🐾</div>
+          <p><strong>Contenção:</strong> Animais agressivos devem ser informados antecipadamente para preparo adequado.</p>
+        </div>
+      </div>
+      <div class="info-box" style="background:var(--light); border:1.5px solid var(--primary)">
+        <h3>🕐 Horários de Atendimento</h3>
+        <div class="info-item">
+          <div class="info-icon" style="background:var(--primary)">📅</div>
+          <p><strong>Segunda a Sexta:</strong> 8h às 18h<br><strong>Sábado:</strong> 8h às 13h<br><strong>Emergências:</strong> Sob consulta</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card" id="agendamentoForm">
+      <h2>Formulário de Agendamento</h2>
+      <p>Todos os campos são obrigatórios</p>
+
+      <div id="formAlert" class="alert">
+        ✅ Agendamento solicitado com sucesso! Em breve entraremos em contato para confirmar.
+      </div>
+
+      <form onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome do Tutor *</label>
+            <input type="text" placeholder="Seu nome completo" required />
+          </div>
+          <div class="form-group">
+            <label>Telefone / WhatsApp *</label>
+            <input type="tel" placeholder="(11) 9 0000-0000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>E-mail *</label>
+          <input type="email" placeholder="seu@email.com" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome do Pet *</label>
+            <input type="text" placeholder="Nome do animal" required />
+          </div>
+          <div class="form-group">
+            <label>Espécie *</label>
+            <select required>
+              <option value="">Selecione...</option>
+              <option>Cão</option>
+              <option>Gato</option>
+              <option>Ave</option>
+              <option>Réptil</option>
+              <option>Coelho</option>
+              <option>Outro exótico</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Raça</label>
+            <input type="text" placeholder="Raça ou SRD" />
+          </div>
+          <div class="form-group">
+            <label>Peso aproximado *</label>
+            <select required>
+              <option value="">Selecione...</option>
+              <option>Até 5kg</option>
+              <option>5 – 10kg</option>
+              <option>10 – 25kg</option>
+              <option>Acima de 25kg</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Exame desejado *</label>
+          <select required>
+            <option value="">Selecione o exame...</option>
+            <option>Ultrassonografia Abdominal</option>
+            <option>Radiografia Digital</option>
+            <option>Ecocardiografia</option>
+            <option>Tomografia Computadorizada</option>
+            <option>Ultrassom Gestacional</option>
+            <option>Holter 24h</option>
+            <option>Punção guiada por ultrassom</option>
+            <option>Outro / Múltiplos exames</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data preferida *</label>
+            <input type="date" required />
+          </div>
+          <div class="form-group">
+            <label>Turno preferido</label>
+            <select>
+              <option>Manhã (8h–12h)</option>
+              <option>Tarde (12h–18h)</option>
+              <option>Sem preferência</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Motivo / Observações</label>
+          <textarea placeholder="Descreva brevemente o motivo do exame, sintomas ou informações relevantes para o médico..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Veterinário solicitante (se houver)</label>
+          <input type="text" placeholder="Nome e CRMV do veterinário" />
+        </div>
+
+        <button type="submit" class="btn btn-solid" style="width:100%; justify-content:center; font-size:1rem; padding:16px;">
+          📅 Enviar Solicitação de Agendamento
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">🐾 VetImagem</div>
+      <p>Referência em diagnóstico por imagem veterinário. Cuidado, tecnologia e amor pelos animais desde 2014.</p>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="colaboradores.html">Equipe</a></li>
+        <li><a href="resultados.html">Resultados</a></li>
+        <li><a href="#agendamento">Agendamento</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#">Ultrassonografia</a></li>
+        <li><a href="#">Radiografia Digital</a></li>
+        <li><a href="#">Ecocardiografia</a></li>
+        <li><a href="#">Tomografia</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contato</h4>
+      <ul>
+        <li>📍 Rua das Acácias, 142 — Centro</li>
+        <li>📞 (11) 3456-7890</li>
+        <li>✉️ contato@vetimagem.com.br</li>
+        <li>🕐 Seg–Sex: 8h–18h | Sáb: 8h–13h</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 VetImagem. Todos os direitos reservados.</span>
+    <span>Desenvolvido com ❤️ para os pets</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✅ Solicitação enviada com sucesso!</div>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    const alert = document.getElementById('formAlert');
+    alert.classList.add('show');
+    alert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showToast();
+    e.target.reset();
+    setTimeout(() => alert.classList.remove('show'), 7000);
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+</script>
+</body>
+</html>
